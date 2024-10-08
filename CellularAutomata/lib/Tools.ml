@@ -65,7 +65,23 @@ let is_factor_lists premier_tableau deuxieme_tableau =
 	in
 	boucle premier_tableau deuxieme_tableau
 		
-				
+let is_subword_lists premier_tableau deuxieme_tableau = 
+	let rec boucle premier_tableau deuxieme_tableau =
+		if List.length deuxieme_tableau < List.length premier_tableau then
+			false
+		else if List.length premier_tableau = 0 then
+			true
+		else if List.hd premier_tableau = List.hd deuxieme_tableau then
+			boucle (List.tl premier_tableau) (List.tl deuxieme_tableau)
+		else if List.hd premier_tableau <> List.hd deuxieme_tableau then
+			boucle premier_tableau (List.tl deuxieme_tableau)
+		else 
+			false
+		in
+	boucle premier_tableau deuxieme_tableau
+	
+
+	
 				
 		
 		 
