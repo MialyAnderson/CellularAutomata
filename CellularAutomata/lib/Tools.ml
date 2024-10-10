@@ -80,6 +80,24 @@ let is_subword_lists premier_tableau deuxieme_tableau =
 		in
 	boucle premier_tableau deuxieme_tableau
 	
+let is_duplicate_free premier_tableau = 
+	let rec boucle tableau premier_tableau = 
+		if List.length tableau = 1 && List.length premier_tableau = 0 then
+			 true 
+		else if List.length premier_tableau = 0 then
+				boucle (List.hd (List.tl tableau) :: premier_tableau ) (List.tl (List.tl tableau))
+	 	else if List.hd tableau <> List.hd premier_tableau then
+	 		boucle (List.rev (List.hd premier_tableau :: List.rev tableau)) (List.tl premier_tableau)
+	 	else 
+	 		false
+	 	in
+	 if List.length premier_tableau <> 0 then
+	 	boucle [List.hd premier_tableau] (List.tl premier_tableau) 
+	 else
+		true
+
+
+	
 
 	
 				
