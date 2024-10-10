@@ -41,29 +41,33 @@ let is_prefix_lists premier_tableau deuxieme_tableau =
 	in 
 	boucle premier_tableau deuxieme_tableau
 	
+let has_factor automate bunches liste = 
+  is_factor_lists liste (get_bunch_values automate bunches)
+
 let is_factor_lists premier_tableau deuxieme_tableau = 
 	let rec deuxieme_boucle premier_tableau deuxieme_tableau = 
-		if List.length premier_tableau = 0 then
-			true
-		else if List.hd premier_tableau = List.hd deuxieme_tableau then 
-			deuxieme_boucle (List.tl premier_tableau) (List.tl deuxieme_tableau) 
-		else 
-			false
-	in
-			
-	let rec boucle premier_tableau deuxieme_tableau = 
-		if List.length premier_tableau = 0 then
-			true
-		else if List.length deuxieme_tableau = 0 then  
-			false
-		else if List.hd premier_tableau <> List.hd deuxieme_tableau then
-			boucle (premier_tableau) (List.tl deuxieme_tableau)
-		else if List.hd premier_tableau = List.hd deuxieme_tableau then
-			deuxieme_boucle (List.tl premier_tableau) (List.tl deuxieme_tableau)
-		else 
-			false
-	in
-	boucle premier_tableau deuxieme_tableau
+    	if List.length premier_tableau = 0 then
+      		true
+    	else if List.length deuxieme_tableau = 0 then
+      		false
+    	else if List.hd premier_tableau = List.hd deuxieme_tableau then 
+      		deuxieme_boucle (List.tl premier_tableau) (List.tl deuxieme_tableau) 
+    	else 
+      		false
+  	in
+            
+  	let rec boucle premier_tableau deuxieme_tableau = 
+    	if List.length premier_tableau = 0 then
+      		true
+    	else if List.length deuxieme_tableau = 0 then  
+      		false
+    	else if List.hd premier_tableau <> List.hd deuxieme_tableau then
+      		boucle premier_tableau (List.tl deuxieme_tableau)
+    	else
+      		deuxieme_boucle (List.tl premier_tableau) (List.tl deuxieme_tableau)
+  		in
+  		boucle premier_tableau deuxieme_tableau
+
 		
 let is_subword_lists premier_tableau deuxieme_tableau = 
 	let rec boucle premier_tableau deuxieme_tableau =
