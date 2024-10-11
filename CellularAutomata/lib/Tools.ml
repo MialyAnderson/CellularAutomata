@@ -41,9 +41,6 @@ let is_prefix_lists premier_tableau deuxieme_tableau =
 	in 
 	boucle premier_tableau deuxieme_tableau
 	
-let has_factor automate bunches liste = 
-  is_factor_lists liste (get_bunch_values automate bunches)
-
 let is_factor_lists premier_tableau deuxieme_tableau = 
 	let rec deuxieme_boucle premier_tableau deuxieme_tableau = 
     	if List.length premier_tableau = 0 then
