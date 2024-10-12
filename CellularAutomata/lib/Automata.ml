@@ -10,38 +10,41 @@ let get_value automata indice = automata.ribbon indice
 
 let set_value automate indice valeur =   
 	{ automate with
-    	ribbon = (fun i -> if i = indice then valeur else automate.ribbon i)
+		ribbon = (fun i -> if i = indice then valeur else automate.ribbon i)
     }
     
 let shift automate decalage = 
-  let rec boucle automate i = 
-    if i < abs decalage then
-      let automate_modifie = 
-        if decalage < 0 then
-          { automate with
-            ribbon = (fun j -> automate.ribbon (j - 1))
-          }
-        else
-          { automate with
-            ribbon = (fun j -> automate.ribbon (j + 1))  
-          }
-      in
-      boucle automate_modifie (i + 1)
-    else 
-      automate
-  in
-  boucle automate 0
+  	let rec boucle automate i = 
+    	if i < abs decalage then
+    	  let automate_modifie = 
+    	    if decalage < 0 then
+    	      { automate with 
+    	        ribbon = (fun j -> automate.ribbon (j - 1))  (* Décalage vers la gauche *)
+    	      }
+    	    else
+    	      { automate with 
+    	        ribbon = (fun j -> automate.ribbon (j + 1))  (* Décalage vers la droite *)
+    	      }
+    	  in
+    	  boucle automate_modifie (i + 1)
+    	else 
+    	  automate
+  	in
+  	boucle automate 0
+;;
+
 
 let mirror automate =
-  { automate with
-    ribbon = (fun i -> automate.ribbon (-i))
-  }
-
-let map fonction automate = 
 	{ automate with
-		ribbon = (fun i -> fonction (automate.ribbon (i)))
+		ribbon = (fun i -> automate.ribbon (-i))
 	}
 	
-
+let map fonction automate = 
+ 	{ automate with
+ 		ribbon = (fun i -> fonction (automate.ribbon (i)))
+	}
+	
+let get_evol automate =
+	automate.evol
 
 
