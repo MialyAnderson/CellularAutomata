@@ -1,21 +1,20 @@
+(*Nom : RAKOTONDRADANO 
+  Prenom : Mialy Anderson
+  Code permanent : RAKM80300506*)
+
 open Automata
 open Memoization
 open Bunches
 open Tools
 
 let evolution automate =
-  (* Définir une fonction interne qui reçoit la fonction mémoïsée comme argument *)
   let evolution_avec_memo memo_ribbon =
     { automate with
       ribbon = (fun i -> automate.evol (memo_ribbon (i - 1), memo_ribbon i, memo_ribbon (i + 1)))
     }
   in
   evolution_avec_memo (memo automate.ribbon)
-;;
 
-;;
-
-  	
 let evolutions automate iteration = 
 	let rec boucle automate i = 
 		if i < iteration then

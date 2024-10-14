@@ -2,12 +2,15 @@
 
 (name CellularAutomata)
 
+(authors "Nom : RAKOTONDRADANO 
+  Prenom : Mialy Anderson
+  Code permanent : RAKM80300506")
+
 (generate_opam_files true)
 
 (source
  (github username/reponame))
 
-(authors "Author Name")
 
 (maintainers "Maintainer Name")
 

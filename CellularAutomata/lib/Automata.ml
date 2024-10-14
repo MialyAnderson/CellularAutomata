@@ -1,3 +1,7 @@
+(*Nom : RAKOTONDRADANO 
+  Prenom : Mialy Anderson
+  Code permanent : RAKM80300506*)
+
 type 'a automata = {
 	ribbon : int -> 'a;
 	evol : 'a * 'a * 'a -> 'a;
@@ -19,11 +23,11 @@ let shift automate decalage =
     	  let automate_modifie = 
     	    if decalage < 0 then
     	      { automate with 
-    	        ribbon = (fun j -> automate.ribbon (j - 1))  (* Décalage vers la gauche *)
+    	        ribbon = (fun j -> automate.ribbon (j - 1))  
     	      }
     	    else
     	      { automate with 
-    	        ribbon = (fun j -> automate.ribbon (j + 1))  (* Décalage vers la droite *)
+    	        ribbon = (fun j -> automate.ribbon (j + 1))  
     	      }
     	  in
     	  boucle automate_modifie (i + 1)
@@ -31,8 +35,6 @@ let shift automate decalage =
     	  automate
   	in
   	boucle automate 0
-;;
-
 
 let mirror automate =
 	{ automate with
