@@ -1,3 +1,6 @@
+open Automata
+open Examples
+
 let aut = set_value sierpinski 0 1;;
 
 let memo f =

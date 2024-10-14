@@ -1,3 +1,8 @@
+open Automata
+open Memoization
+open Bunches
+open Tools
+
 let evolution automate =
   (* Définir une fonction interne qui reçoit la fonction mémoïsée comme argument *)
   let evolution_avec_memo memo_ribbon =
@@ -19,9 +24,6 @@ let evolutions automate iteration =
 			[]
 		in
 	boucle automate 0
-
-let evolutions_bunch automate bunches iteration = 
-	get_bunch_values automate bunches 
 	 
 let evolutions_bunch automate ((debut, fin) : bunches) iteration =  
 		List.map (fun i -> get_bunch_values i (debut, fin)) (evolutions automate (iteration + 1)) 

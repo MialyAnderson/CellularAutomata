@@ -1,6 +1,16 @@
-# dune init project CellularAutomata
+# dune exec CellularAutomata -- -16 16 15
 # OCAMLPARAM: unset
 # Shared cache: disabled
 # Shared cache location: /home/sonic1805/.cache/dune/db
 # Workspace root: /home/sonic1805/inf6120-tp1/CellularAutomata
 # Auto-detected concurrency: 12
+# Dune context:
+#  { name = "default"
+#  ; kind = "default"
+#  ; profile = Dev
+#  ; merlin = true
+#  ; fdo_target_exe = None
+#  ; build_dir = In_build_dir "default"
+#  ; instrument_with = []
+#  }
+$ /home/sonic1805/.opam/4.14.0/bin/ocamlc.opt -config > /tmp/dune_076c47_output

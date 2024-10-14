@@ -4,7 +4,7 @@ type 'a automata = {
 	void : 'a
 }
 
-let create evol void = {ribbon = (fun x -> void); evol; void}
+let create evol void = {ribbon = (fun _ -> void); evol; void}
 
 let get_value automata indice = automata.ribbon indice
 

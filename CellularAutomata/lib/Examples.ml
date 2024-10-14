@@ -1,3 +1,5 @@
+open Automata
+
 let sierpinski = {
   ribbon = (fun _ -> 0); 
   evol = (fun (a, b, c) -> (a + b + c) mod 2); 

@@ -1,3 +1,4 @@
+open CellularAutomataLib
 (* Fonction principale *)
 let () =
   (* Vérifier que trois arguments sont passés en ligne de commande *)
@@ -10,15 +11,13 @@ let () =
     let n = int_of_string Sys.argv.(3) in
 
     (* Initialiser l'automate de Sierpinski avec la case d'indice 0 à 1 *)
-    let sierpinski = set_value sierpinski 0 1 in
+    let sierpinski = Automata.set_value Examples.sierpinski 0 1 in
 
     (* Définir la fonction pour convertir les valeurs en chaînes de caractères *)
     let val_to_string = (fun x -> if x = 0 then "." else "*") in
 
     (* Faire évoluer l'automate et afficher les rubans successifs *)
-    for i = 0 to n do
-      let ruban = string_representation sierpinski (debut, fin) i val_to_string in
+      let ruban = Evolutions.string_representation sierpinski (debut, fin) n val_to_string in
       print_endline ruban
-    done
 ;;
 

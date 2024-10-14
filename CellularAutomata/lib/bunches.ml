@@ -1,3 +1,6 @@
+open Automata 
+open Tools
+
 type bunches = int * int;;
 
 let get_bunch_values automate ((debut, fin) : bunches) =

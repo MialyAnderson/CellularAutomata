@@ -1,37 +1,4 @@
-bin
-_build
-CellularAutomata.opam
-dune-project
-lib
-test
-Automata.ml
-bunches.ml
-CellularAutomata
-dune
-Evolutions.ml
-Examples.ml
-main.ml
-Memoization.ml
-Tools.ml
-Automata.ml
-bunches.ml
-CellularAutomata
-dune
-Evolutions.ml
-Examples.ml
-main.ml
-Memoization.ml
-Tools.ml
-OCaml version 4.14.0
-Enter #help;; for help.
+(library
+ (name CellularAutomataLib)
+ (modules Automata bunches Evolutions Examples Memoization Tools))
 
-# 
-Automata.ml
-bunches.ml
-CellularAutomata
-dune
-Evolutions.ml
-Examples.ml
-main.ml
-Memoization.ml
-Tools.ml
