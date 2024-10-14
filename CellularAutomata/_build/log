@@ -1,0 +1,6 @@
+# dune init project CellularAutomata
+# OCAMLPARAM: unset
+# Shared cache: disabled
+# Shared cache location: /home/sonic1805/.cache/dune/db
+# Workspace root: /home/sonic1805/inf6120-tp1/CellularAutomata
+# Auto-detected concurrency: 12

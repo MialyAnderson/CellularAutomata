@@ -1,5 +1,7 @@
 let sierpinski = {
-  ribbon = (fun _ -> 0); evol = (fun (a, b, c) -> (a + b + c) mod 2); void = 0;
+  ribbon = (fun _ -> 0); 
+  evol = (fun (a, b, c) -> (a + b + c) mod 2); 
+  void = 0;
 }
 
 type wb = White | Black
@@ -16,7 +18,9 @@ let evolution (a, b, c) =
   | (White, White, White) -> White
 
 let chaos = {
-  ribbon = (fun _ -> White); evol = evolution; (void = White;
+  ribbon = (fun _ -> White); 
+  evol = evolution;  
+  void = White;  
 }
 
 

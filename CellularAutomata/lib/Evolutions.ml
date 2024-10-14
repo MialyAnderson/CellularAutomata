@@ -1,10 +1,15 @@
 let evolution automate =
-	let evol = get_evol automate in
-  	{ automate with
-    	ribbon = (fun i ->
-      	evol (automate.ribbon (i - 1), automate.ribbon i, automate.ribbon (i + 1))
-    	)
-  	}
+  (* Définir une fonction interne qui reçoit la fonction mémoïsée comme argument *)
+  let evolution_avec_memo memo_ribbon =
+    { automate with
+      ribbon = (fun i -> automate.evol (memo_ribbon (i - 1), memo_ribbon i, memo_ribbon (i + 1)))
+    }
+  in
+  evolution_avec_memo (memo automate.ribbon)
+;;
+
+;;
+
   	
 let evolutions automate iteration = 
 	let rec boucle automate i = 
