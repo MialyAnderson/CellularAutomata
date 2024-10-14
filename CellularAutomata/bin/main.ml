@@ -1,3 +1,7 @@
+(*Nom : RAKOTONDRADANO 
+  Prenom : Mialy Anderson
+  Code permanent : RAKM80300506*)
+  
 open CellularAutomataLib
 let () =
   if Array.length Sys.argv <> 4 then
