@@ -2,12 +2,10 @@
   Prenom : Mialy Anderson
   Code permanent : RAKM80300506*)
 
-open Automata
-
 let sierpinski = {
-  ribbon = (fun _ -> 0); 
-  evol = (fun (a, b, c) -> (a + b + c) mod 2); 
-  void = 0;
+  Automata.ribbon = (fun _ -> 0); 
+  Automata.evol = (fun (a, b, c) -> (a + b + c) mod 2); 
+  Automata.void = 0;
 }
 
 type wb = White | Black
@@ -24,9 +22,9 @@ let evolution (a, b, c) =
   | (White, White, White) -> White
 
 let chaos = {
-  ribbon = (fun _ -> White); 
-  evol = evolution;  
-  void = White;  
+  Automata.ribbon = (fun _ -> White); 
+  Automata.evol = evolution;  
+  Automata.void = White;  
 }
 
 

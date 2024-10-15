@@ -1,4 +1,4 @@
 (library
- (name CellularAutomataLib)
- (modules Automata bunches Evolutions Examples Memoization Tools))
+ (name CellularAutomata))
+ 
 

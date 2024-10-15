@@ -1,6 +1,5 @@
-(executable
- (name main)                      ;; Nom interne du module à partir de main.ml
- (public_name CellularAutomata)       ;; Nom de l'exécutable, que tu changes ici
- (modules main)                   ;; Le module principal est main.ml
- (libraries CellularAutomataLib))
+(executable                     
+ (public_name CellularAutomata)    
+ (name main)                
+ (libraries CellularAutomata))
 

@@ -2,18 +2,13 @@
   Prenom : Mialy Anderson
   Code permanent : RAKM80300506*)
 
-open Automata
-open Memoization
-open Bunches
-open Tools
-
 let evolution automate =
   let evolution_avec_memo memo_ribbon =
     { automate with
-      ribbon = (fun i -> automate.evol (memo_ribbon (i - 1), memo_ribbon i, memo_ribbon (i + 1)))
+      Automata.ribbon = (fun i -> automate.Automata.evol (memo_ribbon (i - 1), memo_ribbon i, memo_ribbon (i + 1)))
     }
   in
-  evolution_avec_memo (memo automate.ribbon)
+  evolution_avec_memo (Memoization.memo automate.ribbon)
 
 let evolutions automate iteration = 
 	let rec boucle automate i = 
@@ -24,8 +19,8 @@ let evolutions automate iteration =
 		in
 	boucle automate 0
 	 
-let evolutions_bunch automate ((debut, fin) : bunches) iteration =  
-		List.map (fun i -> get_bunch_values i (debut, fin)) (evolutions automate (iteration + 1)) 
+let evolutions_bunch automate ((debut, fin) : Bunches.bunches) iteration =  
+		List.map (fun i -> Bunches.get_bunch_values i (debut, fin)) (evolutions automate (iteration + 1)) 
 
 let string_representation automate bunches iteration fonction = 
 	let rec concatene lst =
@@ -36,7 +31,7 @@ let string_representation automate bunches iteration fonction =
     	else
       		List.hd lst ^ "\n" ^ concatene (List.tl lst)  
   	in
-	concatene (List.map (fun i -> list_to_string fonction i) (evolutions_bunch automate bunches iteration))
+	concatene (List.map (fun i -> Tools.list_to_string fonction i) (evolutions_bunch automate bunches iteration))
 		 
 let is_resurgent automate bunches iteration = 
-	not (is_duplicate_free (evolutions_bunch automate bunches iteration))
+	not (Tools.is_duplicate_free (evolutions_bunch automate bunches iteration))
