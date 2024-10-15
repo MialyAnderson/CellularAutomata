@@ -13,8 +13,10 @@ let create evol void = {ribbon = (fun _ -> void); evol; void}
 let get_value automata indice = automata.ribbon indice
 
 let set_value automate indice valeur =   
-	{ automate with
-		ribbon = (fun i -> if i = indice then valeur else automate.ribbon i)
+	{ 
+		ribbon = (fun i -> if i = indice then valeur else automate.ribbon i);
+		evol = automate.evol;
+		void = automate.void 
     }
     
 let shift automate decalage = 
@@ -22,12 +24,16 @@ let shift automate decalage =
     	if i < abs decalage then
     	  let automate_modifie = 
     	    if decalage < 0 then
-    	      { automate with 
-    	        ribbon = (fun j -> automate.ribbon (j - 1))  
+    	      { 
+    	        ribbon = (fun j -> automate.ribbon (j - 1));
+    	        evol = automate.evol;
+				void = automate.void 
     	      }
     	    else
-    	      { automate with 
-    	        ribbon = (fun j -> automate.ribbon (j + 1))  
+    	      { 
+    	        ribbon = (fun j -> automate.ribbon (j + 1));
+    	        evol = automate.evol;
+				void = automate.void 
     	      }
     	  in
     	  boucle automate_modifie (i + 1)
@@ -37,13 +43,17 @@ let shift automate decalage =
   	boucle automate 0
 
 let mirror automate =
-	{ automate with
-		ribbon = (fun i -> automate.ribbon (-i))
+	{ 
+		ribbon = (fun i -> automate.ribbon (-i));
+		evol = automate.evol;
+		void = automate.void 
 	}
 	
 let map fonction automate = 
- 	{ automate with
- 		ribbon = (fun i -> fonction (automate.ribbon (i)))
+ 	{ 
+ 		ribbon = (fun i -> fonction (automate.ribbon (i)));
+ 		evol = automate.evol;
+		void = automate.void 
 	}
 	
 let get_evol automate =

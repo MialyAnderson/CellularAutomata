@@ -4,9 +4,11 @@
 
 let evolution automate =
   let evolution_avec_memo memo_ribbon =
-    { automate with
-      Automata.ribbon = (fun i -> automate.Automata.evol (memo_ribbon (i - 1), memo_ribbon i, memo_ribbon (i + 1)))
-    }
+      	{
+      		Automata.ribbon = (fun i -> automate.Automata.evol (memo_ribbon (i - 1), memo_ribbon i, memo_ribbon (i + 1)));
+      		Automata.evol = automate.Automata.evol;
+      		Automata.void = automate.Automata.void
+ 		}
   in
   evolution_avec_memo (Memoization.memo automate.ribbon)
 
